@@ -683,7 +683,10 @@
     }
 
     function continueDemoFlow() {
-      try { localStorage.setItem("bazar-role", userRole); } catch (e) {}
+      try {
+        localStorage.setItem("bazar-role", userRole);
+        localStorage.setItem("bazar-signed-in", "1");
+      } catch (e) {}
       var params = new URLSearchParams(window.location.search);
       var next = params.get("next");
       if (next && /^\//.test(next)) { window.location.href = next; return; }

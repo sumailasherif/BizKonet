@@ -248,7 +248,11 @@
     fetch("/api/me")
       .then(function (r) { return r.json(); })
       .then(function (me) {
-        if (!me || !me.signedIn) return;
+        if (!me || !me.signedIn) {
+          try { localStorage.removeItem("bazar-signed-in"); } catch (e) {}
+          return;
+        }
+        try { localStorage.setItem("bazar-signed-in", "1"); } catch (e) {}
         signedInMe = me;
         var email = (me.user && me.user.email) || me.email || "";
         var btn = profileMenu.parentElement && profileMenu.parentElement.querySelector(".profile-btn");
@@ -289,6 +293,7 @@
         var so = document.getElementById("sharedSignOutBtn");
         if (so) {
           so.onclick = function () {
+            try { localStorage.removeItem("bazar-signed-in"); } catch (e) {}
             fetch("/api/auth/sign-out", { method: "POST" }).finally(function () {
               window.location.reload();
             });

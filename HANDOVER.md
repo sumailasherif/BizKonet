@@ -69,7 +69,9 @@
 
 ---
 
-## 4. Latest Changes Completed (2026-12-04)
+## 4. Latest Changes Completed (2026-12-07)
+- **Auto-Redirect Signed-In Users Past Landing Page (`public/business.html`, `public/edit-text.js`, `public/auth.html`, `public/account.html`) (2026-12-07)**:
+  - Opening `/` or the installed PWA (`start_url: "/"`) now checks `/api/me` in `<head>` of `public/business.html` (unless `?stay=1` or `?welcome=1` is passed) and automatically redirects signed-in users via `location.replace()` to `dashboard.html` (for `business` role / shop owners) or `index.html` (for buyers), using `bazar-signed-in` in `localStorage` (cleared on sign-out in `edit-text.js` and `account.html`) to avoid any landing-page flash.
 - **Landing Page Print PDF Business Breakdown & Vector Map Animations (`public/business.html`, `public/i18n.js`) (2026-12-04)**:
   - Replaced the Box 1 supplier-bill laser scan in `#features` with an interactive **Print PDF of Business Breakdown** printer animation (`.fx-pdf-printer`): glossy Electric Lemon printer head (`BIZKONET`, 3 indicator dots, pulsing status LED, interactive `PRINT PDF` replay button `#fxReplayPdfBtn`) with a crisp white PDF Business Breakdown sheet (`Rs 142,800` Gross Sales, `Rs 78,400` Stock & Cost, `Rs 18,626` 15% MRA VAT, `Rs 45,774` Net Profit) sliding smoothly out of the paper slot.
   - Replaced the Box 2 generic radar in `#features` with a **BizKonet Mauritius Vector Map** animation (`.fx-map`): clean vector street grid, parks, Metro Express line, pulsing GPS user dot, animated route path drawing to the featured shop, category-colored circular pins matching `public/map-pins.js` (`#F97316` Food, `#3B82F6` Retail, `#EC4899` Beauty with Electric Lemon halo), floating `Bagatelle · Shops near you` search pill, and animated bottom sheet (`Artisan Coffee · Bagatelle`, `Directions →` Electric Lemon pill), with EN/FR/Kreol translations in `public/i18n.js` and full `prefers-reduced-motion` / `data-motion="reduce"` support.

@@ -6,6 +6,39 @@
   <meta name="text-scale" content="scale">
   <meta name="color-scheme" content="light dark">
   <script>try{var _t=localStorage.getItem("bazar-theme"),_p=localStorage.getItem("bazar-palette"),_d=document.documentElement;if(_t==="dark"||_t==="light"){_d.setAttribute("data-theme",_t);document.querySelector('meta[name="color-scheme"]').content=_t;if((_p==="lime"&&_t==="light")||(_p==="contrast"&&_t==="dark"))_d.setAttribute("data-palette",_p);}if(localStorage.getItem("bazar-motion")==="reduce")_d.setAttribute("data-motion","reduce");}catch(e){}</script>
+  <script>
+    /* Auto-redirect already-signed-in users straight to their app home (unless ?stay=1 or ?welcome=1) */
+    (function () {
+      if (/[?&](stay|welcome|landing)=1/.test(location.search)) return;
+      var hadSession = false;
+      try { hadSession = localStorage.getItem("bazar-signed-in") === "1"; } catch (e) {}
+      if (hadSession) {
+        document.documentElement.style.visibility = "hidden";
+      }
+      var reveal = function () { document.documentElement.style.visibility = ""; };
+      var safetyTimer = setTimeout(reveal, 1200);
+      fetch("/api/me", { credentials: "same-origin", cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (me) {
+          if (me && me.ok && me.signedIn) {
+            var role = (me.profile && me.profile.role) || (me.shop ? "business" : "") || "buyer";
+            try {
+              localStorage.setItem("bazar-signed-in", "1");
+              localStorage.setItem("bazar-role", role);
+            } catch (e) {}
+            location.replace(role === "business" ? "dashboard.html" : "index.html");
+            return;
+          }
+          try { localStorage.removeItem("bazar-signed-in"); } catch (e) {}
+          clearTimeout(safetyTimer);
+          reveal();
+        })
+        .catch(function () {
+          clearTimeout(safetyTimer);
+          reveal();
+        });
+    })();
+  </script>
   <meta name="theme-color" content="#ffffff">
   <link rel="manifest" href="/manifest.webmanifest?v=7">
   <link rel="icon" href="/icons/icon.svg?v=7" type="image/svg+xml">

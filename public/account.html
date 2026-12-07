@@ -796,6 +796,7 @@
       });
     }
     function signOut() {
+      try { localStorage.removeItem("bazar-signed-in"); } catch (e) {}
       fetch("/api/auth/sign-out", { method: "POST" }).finally(function () { window.location.href = "/"; });
     }
 
